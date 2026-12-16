@@ -44,6 +44,12 @@ int ossl_aria_set_encrypt_key(const unsigned char *userKey, const int bits,
 int ossl_aria_set_decrypt_key(const unsigned char *userKey, const int bits,
     ARIA_KEY *key);
 
+/**
+ * @brief Encrypt a single 16 byte block with ARIA.
+ * @param in the input block
+ * @param out the output block
+ * @param key the ARIA_KEY schedule
+ */
 void ossl_aria_encrypt(const unsigned char *in, unsigned char *out,
     const void *key);
 

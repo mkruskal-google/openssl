@@ -43,13 +43,17 @@ int rv64i_zvksed_sm4_set_encrypt_key(const unsigned char *userKey,
     SM4_KEY *key);
 int rv64i_zvksed_sm4_set_decrypt_key(const unsigned char *userKey,
     SM4_KEY *key);
+/* doc-exempt: assembly routine */
 void rv64i_zvksed_sm4_encrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void rv64i_zvksed_sm4_decrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void rv64i_zvksed_sm4_cbc_encrypt(const unsigned char *in, unsigned char *out,
     size_t len, const void *key,
     unsigned char *iv, int enc);
+/* doc-exempt: assembly routine */
 void rv64i_zvksed_sm4_cbc_decrypt(const unsigned char *in, unsigned char *out,
     size_t len, const void *key,
     unsigned char *iv, int enc);
@@ -60,8 +64,10 @@ void rv64i_zvksed_sm4_cbc_decrypt(const unsigned char *in, unsigned char *out,
     ((OPENSSL_ia32cap_P[2] & (1 << 5)) && (OPENSSL_ia32cap_P[5] & (1 << 2)))
 int hw_x86_64_sm4_set_key(const unsigned char *userKey, SM4_KEY *key);
 int hw_x86_64_sm4_set_decryption_key(const unsigned char *userKey, SM4_KEY *key);
+/* doc-exempt: assembly routine */
 void hw_x86_64_sm4_encrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void hw_x86_64_sm4_decrypt(const unsigned char *in, unsigned char *out,
     const void *key);
 #endif
@@ -70,13 +76,17 @@ void hw_x86_64_sm4_decrypt(const unsigned char *in, unsigned char *out,
 #if defined(HWSM4_CAPABLE)
 int HWSM4_set_encrypt_key(const unsigned char *userKey, SM4_KEY *key);
 int HWSM4_set_decrypt_key(const unsigned char *userKey, SM4_KEY *key);
+/* doc-exempt: assembly routine */
 void HWSM4_encrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void HWSM4_decrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void HWSM4_cbc_encrypt(const unsigned char *in, unsigned char *out,
     size_t length, const void *key,
     unsigned char *ivec, const int enc);
+/* doc-exempt: assembly routine */
 void HWSM4_ecb_encrypt(const unsigned char *in, unsigned char *out,
     size_t length, const void *key,
     const int enc);
@@ -88,13 +98,17 @@ void HWSM4_ctr32_encrypt_blocks(const unsigned char *in, unsigned char *out,
 #ifdef VPSM4_CAPABLE
 int vpsm4_set_encrypt_key(const unsigned char *userKey, SM4_KEY *key);
 int vpsm4_set_decrypt_key(const unsigned char *userKey, SM4_KEY *key);
+/* doc-exempt: assembly routine */
 void vpsm4_encrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void vpsm4_decrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void vpsm4_cbc_encrypt(const unsigned char *in, unsigned char *out,
     size_t length, const void *key,
     unsigned char *ivec, const int enc);
+/* doc-exempt: assembly routine */
 void vpsm4_ecb_encrypt(const unsigned char *in, unsigned char *out,
     size_t length, const void *key,
     const int enc);
@@ -112,13 +126,17 @@ void vpsm4_xts_encrypt_gb(const unsigned char *in, unsigned char *out,
 #ifdef VPSM4_EX_CAPABLE
 int vpsm4_ex_set_encrypt_key(const unsigned char *userKey, SM4_KEY *key);
 int vpsm4_ex_set_decrypt_key(const unsigned char *userKey, SM4_KEY *key);
+/* doc-exempt: assembly routine */
 void vpsm4_ex_encrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void vpsm4_ex_decrypt(const unsigned char *in, unsigned char *out,
     const void *key);
+/* doc-exempt: assembly routine */
 void vpsm4_ex_cbc_encrypt(const unsigned char *in, unsigned char *out,
     size_t length, const void *key,
     unsigned char *ivec, const int enc);
+/* doc-exempt: assembly routine */
 void vpsm4_ex_ecb_encrypt(const unsigned char *in, unsigned char *out,
     size_t length, const void *key,
     const int enc);
