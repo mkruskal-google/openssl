@@ -22,6 +22,7 @@
 #include <openssl/modes.h>
 #include "testutil.h"
 #include "crypto/modes.h"
+#include "crypto/aes_platform.h"
 #include "internal/nelem.h"
 
 typedef struct {
@@ -205,7 +206,7 @@ static int execute_cts128(const CTS128_FIXTURE *fixture, int num)
     memcpy(iv, test_iv, test_iv_len);
     if (!TEST_size_t_eq(fixture->encrypt_block(test_input, ciphertext, len,
                             encrypt_key_schedule, iv,
-                            (block128_f)AES_encrypt),
+                            ossl_aes_encrypt),
             len)
         || !TEST_mem_eq(ciphertext, len, vector, len)
         || !TEST_mem_eq(iv, sizeof(iv), vector + len - tail, sizeof(iv)))
@@ -215,7 +216,7 @@ static int execute_cts128(const CTS128_FIXTURE *fixture, int num)
     memcpy(iv, test_iv, test_iv_len);
     size = fixture->decrypt_block(ciphertext, cleartext, len,
         decrypt_key_schedule, iv,
-        (block128_f)AES_decrypt);
+        ossl_aes_decrypt);
     if (!TEST_true(len == size || len + 16 == size)
         || !TEST_mem_eq(cleartext, len, test_input, len)
         || !TEST_mem_eq(iv, sizeof(iv), vector + len - tail, sizeof(iv)))
@@ -225,7 +226,7 @@ static int execute_cts128(const CTS128_FIXTURE *fixture, int num)
     memcpy(iv, test_iv, test_iv_len);
     if (!TEST_size_t_eq(fixture->encrypt_stream(test_input, ciphertext, len,
                             encrypt_key_schedule, iv,
-                            (cbc128_f)AES_cbc_encrypt),
+                            ossl_aes_cbc_encrypt),
             len)
         || !TEST_mem_eq(ciphertext, len, vector, len)
         || !TEST_mem_eq(iv, sizeof(iv), vector + len - tail, sizeof(iv)))
@@ -235,7 +236,7 @@ static int execute_cts128(const CTS128_FIXTURE *fixture, int num)
     memcpy(iv, test_iv, test_iv_len);
     if (!TEST_size_t_eq(fixture->decrypt_stream(ciphertext, cleartext, len,
                             decrypt_key_schedule, iv,
-                            (cbc128_f)AES_cbc_encrypt),
+                            ossl_aes_cbc_encrypt),
             len)
         || !TEST_mem_eq(cleartext, len, test_input, len)
         || !TEST_mem_eq(iv, sizeof(iv), vector + len - tail, sizeof(iv)))
@@ -869,7 +870,7 @@ static int test_gcm128(int idx)
 
     AES_set_encrypt_key(K.data, (int)(K.size * 8), &key);
 
-    CRYPTO_gcm128_init(&ctx, &key, (block128_f)AES_encrypt);
+    CRYPTO_gcm128_init(&ctx, &key, ossl_aes_encrypt);
     CRYPTO_gcm128_setiv(&ctx, IV.data, IV.size);
     memset(out, 0, P.size);
     if (A.data != NULL)

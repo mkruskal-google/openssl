@@ -329,8 +329,9 @@ int ossl_sm4_set_key(const uint8_t *key, SM4_KEY *ks)
         B3 ^= F(B0 ^ B1 ^ B2 ^ ks->rk[k3]); \
     } while (0)
 
-void ossl_sm4_encrypt(const uint8_t *in, uint8_t *out, const SM4_KEY *ks)
+void ossl_sm4_encrypt(const uint8_t *in, uint8_t *out, const void *vks)
 {
+    const SM4_KEY *ks = vks;
     uint32_t B0 = load_u32_be(in, 0);
     uint32_t B1 = load_u32_be(in, 1);
     uint32_t B2 = load_u32_be(in, 2);
@@ -355,8 +356,9 @@ void ossl_sm4_encrypt(const uint8_t *in, uint8_t *out, const SM4_KEY *ks)
     store_u32_be(B0, out + 12);
 }
 
-void ossl_sm4_decrypt(const uint8_t *in, uint8_t *out, const SM4_KEY *ks)
+void ossl_sm4_decrypt(const uint8_t *in, uint8_t *out, const void *vks)
 {
+    const SM4_KEY *ks = vks;
     uint32_t B0 = load_u32_be(in, 0);
     uint32_t B1 = load_u32_be(in, 1);
     uint32_t B2 = load_u32_be(in, 2);

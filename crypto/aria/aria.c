@@ -418,8 +418,9 @@ static const uint32_t X2[256] = {
     } while (0)
 
 void ossl_aria_encrypt(const unsigned char *in, unsigned char *out,
-    const ARIA_KEY *key)
+    const void *vkey)
 {
+    const ARIA_KEY *key = vkey;
     register uint32_t reg0, reg1, reg2, reg3;
     int Nr;
     const ARIA_u128 *rk;
@@ -1014,8 +1015,10 @@ static void do_encrypt(unsigned char *o, const unsigned char *pin,
  * in and out can overlap
  */
 void ossl_aria_encrypt(const unsigned char *in, unsigned char *out,
-    const ARIA_KEY *key)
+    const void *vkey)
 {
+    const ARIA_KEY *key = vkey;
+
     assert(in != NULL && out != NULL && key != NULL);
     do_encrypt(out, in, key->rounds, key->rd_key);
 }

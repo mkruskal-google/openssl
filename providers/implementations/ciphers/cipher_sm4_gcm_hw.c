@@ -16,8 +16,8 @@
 
 #define SM4_GCM_HW_SET_KEY_CTR_FN(ks, fn_set_enc_key, fn_block, fn_ctr) \
     fn_set_enc_key(key, ks);                                            \
-    CRYPTO_gcm128_init(&ctx->gcm, ks, (block128_f)fn_block);            \
-    ctx->ctr = (ctr128_f)fn_ctr;                                        \
+    CRYPTO_gcm128_init(&ctx->gcm, ks, fn_block);                        \
+    ctx->ctr = fn_ctr;                                                  \
     ctx->key_set = 1;
 
 static int sm4_gcm_initkey(PROV_GCM_CTX *ctx, const unsigned char *key,

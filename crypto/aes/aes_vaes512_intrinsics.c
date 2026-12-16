@@ -51,12 +51,12 @@ void ossl_aes_cbc_vaes_decrypt(const unsigned char *in, unsigned char *out,
 int ossl_aes_cbc_vaes_eligible(void);
 
 /* Forward declarations — defined in aesni-x86_64.pl assembly         */
-void aesni_encrypt(const unsigned char *in, unsigned char *out, const AES_KEY *key);
+void aesni_encrypt(const unsigned char *in, unsigned char *out, const void *key);
 void aesni_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const AES_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int enc);
 void aesni_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
 
 /*
  * Keep the cleanup out of line in assembly. Its opacity to C and LTO
@@ -426,7 +426,7 @@ void ossl_aes_ctr_vaes(const unsigned char *in, unsigned char *out,
                 default: /* invalid key size */
                     CRYPTO_ctr128_encrypt(in, out, safe_bytes, key, counter,
                         ecount_buf, num,
-                        (block128_f)aesni_encrypt);
+                        aesni_encrypt);
                     break;
                 }
                 in += safe_bytes;
@@ -439,7 +439,7 @@ void ossl_aes_ctr_vaes(const unsigned char *in, unsigned char *out,
                 /* Phase 2: scalar encrypts 1 block across the carry */
                 CRYPTO_ctr128_encrypt(in, out, 16, key, counter,
                     ecount_buf, num,
-                    (block128_f)aesni_encrypt);
+                    aesni_encrypt);
                 in += 16;
                 out += 16;
                 l -= 16;
@@ -461,7 +461,7 @@ void ossl_aes_ctr_vaes(const unsigned char *in, unsigned char *out,
                     default: /* invalid key size */
                         CRYPTO_ctr128_encrypt(in, out, resume_bytes, key,
                             counter, ecount_buf, num,
-                            (block128_f)aesni_encrypt);
+                            aesni_encrypt);
                         break;
                     }
                     in += resume_bytes;
@@ -475,7 +475,7 @@ void ossl_aes_ctr_vaes(const unsigned char *in, unsigned char *out,
     /* Handle any remaining bytes (partial block or small tail) */
     if (l > 0)
         CRYPTO_ctr128_encrypt(in, out, l, key, counter,
-            ecount_buf, num, (block128_f)aesni_encrypt);
+            ecount_buf, num, aesni_encrypt);
     else
         *num = 0;
 }

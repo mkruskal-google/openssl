@@ -26,7 +26,7 @@ static int cipher_hw_aria_initkey(PROV_CIPHER_CTX *dat,
         return 0;
     }
     dat->ks = ks;
-    dat->block = (block128_f)ossl_aria_encrypt;
+    dat->block = ossl_aria_encrypt;
     return 1;
 }
 

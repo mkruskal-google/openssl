@@ -30,10 +30,10 @@ static int cipher_hw_x86_64_sm4_initkey(PROV_CIPHER_CTX *ctx,
     if (ctx->enc
             || (ctx->mode != EVP_CIPH_ECB_MODE
                 && ctx->mode != EVP_CIPH_CBC_MODE)) {
-        ctx->block = (block128_f) hw_x86_64_sm4_encrypt;
+        ctx->block = hw_x86_64_sm4_encrypt;
         ctx->stream.cbc = NULL;
     } else {
-        ctx->block = (block128_f) hw_x86_64_sm4_decrypt;
+        ctx->block = hw_x86_64_sm4_decrypt;
         ctx->stream.cbc = NULL;
     }
 

@@ -17,30 +17,45 @@ typedef int (*aes_set_encrypt_key_fn)(const unsigned char *key,
     int bits, AES_KEY *ks);
 
 typedef void (*aes_block128_f)(const unsigned char in[16],
-    unsigned char out[16], const AES_KEY *key);
+    unsigned char out[16], const void *key);
+
+/* doc-exempt: block128_f wrapper for AES_encrypt() */
+void ossl_aes_encrypt(const unsigned char *in, unsigned char *out,
+    const void *key);
+/* doc-exempt: block128_f wrapper for AES_decrypt() */
+void ossl_aes_decrypt(const unsigned char *in, unsigned char *out,
+    const void *key);
+/* doc-exempt: cbc128_f wrapper for AES_cbc_encrypt() */
+void ossl_aes_cbc_encrypt(const unsigned char *in, unsigned char *out,
+    size_t len, const void *key, unsigned char *ivec, int enc);
 
 #ifdef VPAES_ASM
 int vpaes_set_encrypt_key(const unsigned char *userKey, int bits,
     AES_KEY *key);
 int vpaes_set_decrypt_key(const unsigned char *userKey, int bits,
     AES_KEY *key);
+/* doc-exempt: assembly routine */
 void vpaes_encrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void vpaes_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void vpaes_cbc_encrypt(const unsigned char *in,
     unsigned char *out,
     size_t length,
-    const AES_KEY *key, unsigned char *ivec, int enc);
+    const void *key, unsigned char *ivec, int enc);
 #endif /* VPAES_ASM */
 
 #ifdef BSAES_ASM
+/* doc-exempt: assembly routine */
 void ossl_bsaes_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t length, const AES_KEY *key,
+    size_t length, const void *key,
     unsigned char ivec[16], int enc);
+/* doc-exempt: assembly routine */
 void ossl_bsaes_ctr32_encrypt_blocks(const unsigned char *in,
     unsigned char *out, size_t len,
-    const AES_KEY *key,
+    const void *key,
     const unsigned char ivec[16]);
 void ossl_bsaes_xts_encrypt(const unsigned char *inp, unsigned char *out,
     size_t len, const AES_KEY *key1,
@@ -51,8 +66,9 @@ void ossl_bsaes_xts_decrypt(const unsigned char *inp, unsigned char *out,
 #endif /* BSAES_ASM */
 
 #ifdef AES_CTR_ASM
+/* doc-exempt: assembly routine */
 void AES_ctr32_encrypt(const unsigned char *in, unsigned char *out,
-    size_t blocks, const AES_KEY *key,
+    size_t blocks, const void *key,
     const unsigned char ivec[AES_BLOCK_SIZE]);
 #endif /*  AES_CTR_ASM */
 
@@ -258,18 +274,22 @@ void ossl_aes_cfb128_vaes_dec(const unsigned char *in, unsigned char *out,
 
 int ossl_aes_cfb128_vaes_eligible(void);
 
+/* doc-exempt: assembly routine */
 void aesni_encrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void aesni_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
 
+/* doc-exempt: assembly routine */
 void aesni_ecb_encrypt(const unsigned char *in,
     unsigned char *out,
-    size_t length, const AES_KEY *key, int enc);
+    size_t length, const void *key, int enc);
+/* doc-exempt: assembly routine */
 void aesni_cbc_encrypt(const unsigned char *in,
     unsigned char *out,
     size_t length,
-    const AES_KEY *key, unsigned char *ivec, int enc);
+    const void *key, unsigned char *ivec, int enc);
 #ifndef OPENSSL_NO_OCB
 void aesni_ocb_encrypt(const unsigned char *in, unsigned char *out,
     size_t blocks, const void *key,
@@ -364,10 +384,12 @@ void gcm_ghash_avx(uint64_t Xi[2], const u128 Htable[16], const uint8_t *in, siz
 
 void aes_t4_set_encrypt_key(const unsigned char *key, int bits, AES_KEY *ks);
 void aes_t4_set_decrypt_key(const unsigned char *key, int bits, AES_KEY *ks);
+/* doc-exempt: assembly routine */
 void aes_t4_encrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void aes_t4_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
 /*
  * Key-length specific subroutines were chosen for following reason.
  * Each SPARC T4 core can execute up to 8 threads which share core's
@@ -379,33 +401,42 @@ void aes_t4_decrypt(const unsigned char *in, unsigned char *out,
  * acceptable, while latter means code size increase to size occupied
  * by multiple key-length specific subroutines, so why fight?
  */
+/* doc-exempt: assembly routine */
 void aes128_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const AES_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void aes128_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const AES_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void aes192_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const AES_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void aes192_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const AES_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void aes256_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const AES_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void aes256_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const AES_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void aes128_t4_ctr32_encrypt(const unsigned char *in, unsigned char *out,
-    size_t blocks, const AES_KEY *key,
-    unsigned char *ivec);
+    size_t blocks, const void *key,
+    const unsigned char *ivec);
+/* doc-exempt: assembly routine */
 void aes192_t4_ctr32_encrypt(const unsigned char *in, unsigned char *out,
-    size_t blocks, const AES_KEY *key,
-    unsigned char *ivec);
+    size_t blocks, const void *key,
+    const unsigned char *ivec);
+/* doc-exempt: assembly routine */
 void aes256_t4_ctr32_encrypt(const unsigned char *in, unsigned char *out,
-    size_t blocks, const AES_KEY *key,
-    unsigned char *ivec);
+    size_t blocks, const void *key,
+    const unsigned char *ivec);
 void aes128_t4_xts_encrypt(const unsigned char *in, unsigned char *out,
     size_t blocks, const AES_KEY *key1,
     const AES_KEY *key2, const unsigned char *ivec);
@@ -492,34 +523,42 @@ int rv64i_zkne_set_encrypt_key(const unsigned char *userKey, const int bits,
     AES_KEY *key);
 int rv64i_zknd_set_decrypt_key(const unsigned char *userKey, const int bits,
     AES_KEY *key);
+/* doc-exempt: assembly routine */
 void rv64i_zkne_encrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void rv64i_zknd_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
 /* Zvkned extension (vector crypto AES). */
 int rv64i_zvkned_set_encrypt_key(const unsigned char *userKey, const int bits,
     AES_KEY *key);
 int rv64i_zvkned_set_decrypt_key(const unsigned char *userKey, const int bits,
     AES_KEY *key);
+/* doc-exempt: assembly routine */
 void rv64i_zvkned_encrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void rv64i_zvkned_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
 
+/* doc-exempt: assembly routine */
 void rv64i_zvkned_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t length, const AES_KEY *key,
+    size_t length, const void *key,
     unsigned char *ivec, const int enc);
 
+/* doc-exempt: assembly routine */
 void rv64i_zvkned_cbc_decrypt(const unsigned char *in, unsigned char *out,
-    size_t length, const AES_KEY *key,
+    size_t length, const void *key,
     unsigned char *ivec, const int enc);
 
+/* doc-exempt: assembly routine */
 void rv64i_zvkned_ecb_encrypt(const unsigned char *in, unsigned char *out,
-    size_t length, const AES_KEY *key,
+    size_t length, const void *key,
     const int enc);
 
+/* doc-exempt: assembly routine */
 void rv64i_zvkned_ecb_decrypt(const unsigned char *in, unsigned char *out,
-    size_t length, const AES_KEY *key,
+    size_t length, const void *key,
     const int enc);
 
 void rv64i_zvkb_zvkned_ctr32_encrypt_blocks(const unsigned char *in,
@@ -572,10 +611,12 @@ int rv32i_zbkb_zkne_set_encrypt_key(const unsigned char *userKey, const int bits
     AES_KEY *key);
 int rv32i_zbkb_zknd_zkne_set_decrypt_key(const unsigned char *userKey, const int bits,
     AES_KEY *key);
+/* doc-exempt: assembly routine */
 void rv32i_zkne_encrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void rv32i_zknd_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
 #endif
 
 #if defined(HWAES_CAPABLE)
@@ -583,15 +624,19 @@ int HWAES_set_encrypt_key(const unsigned char *userKey, const int bits,
     AES_KEY *key);
 int HWAES_set_decrypt_key(const unsigned char *userKey, const int bits,
     AES_KEY *key);
+/* doc-exempt: assembly routine */
 void HWAES_encrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void HWAES_decrypt(const unsigned char *in, unsigned char *out,
-    const AES_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void HWAES_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t length, const AES_KEY *key,
+    size_t length, const void *key,
     unsigned char *ivec, const int enc);
+/* doc-exempt: assembly routine */
 void HWAES_ecb_encrypt(const unsigned char *in, unsigned char *out,
-    size_t length, const AES_KEY *key,
+    size_t length, const void *key,
     const int enc);
 void HWAES_ctr32_encrypt_blocks(const unsigned char *in, unsigned char *out,
     size_t len, const void *key,

@@ -31,7 +31,7 @@ int ossl_cipher_set_ccm_aes_initkey(PROV_CCM_CTX *ctx,
         return 0;
     }
     CRYPTO_ccm128_init(&ctx->ccm_ctx, (unsigned int)ctx->m,
-        (unsigned int)ctx->l, ks, (block128_f)fn_block);
+        (unsigned int)ctx->l, ks, fn_block);
 
     ctx->str = ctx->enc ? fn_ccm_enc : fn_ccm_dec;
     ctx->key_set = 1;
@@ -57,7 +57,7 @@ static int ccm_generic_aes_initkey(PROV_CCM_CTX *ctx, const unsigned char *key,
 #endif
 
     return ossl_cipher_set_ccm_aes_initkey(ctx, key, keylen,
-        AES_set_encrypt_key, AES_encrypt, NULL, NULL);
+        AES_set_encrypt_key, ossl_aes_encrypt, NULL, NULL);
 }
 
 static const PROV_CCM_HW aes_ccm = {

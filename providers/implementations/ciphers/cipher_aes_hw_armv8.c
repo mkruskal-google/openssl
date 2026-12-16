@@ -26,7 +26,7 @@ static int cipher_hw_aes_arm_initkey(PROV_CIPHER_CTX *ctx,
         return 0;
 
     if (AES_UNROLL12_EOR3_CAPABLE && ctx->mode == EVP_CIPH_CTR_MODE)
-        ctx->stream.ctr = (ctr128_f)HWAES_ctr32_encrypt_blocks_unroll12_eor3;
+        ctx->stream.ctr = HWAES_ctr32_encrypt_blocks_unroll12_eor3;
 
     return 1;
 }

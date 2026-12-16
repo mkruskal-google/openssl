@@ -581,4 +581,16 @@ void SEED_decrypt(const unsigned char s[SEED_BLOCK_SIZE],
     word2char(x2, d + 12);
 }
 
+void ossl_seed_encrypt(const unsigned char *in, unsigned char *out,
+    const void *ks)
+{
+    SEED_encrypt(in, out, ks);
+}
+
+void ossl_seed_decrypt(const unsigned char *in, unsigned char *out,
+    const void *ks)
+{
+    SEED_decrypt(in, out, ks);
+}
+
 #endif /* OPENSSL_NO_SEED */

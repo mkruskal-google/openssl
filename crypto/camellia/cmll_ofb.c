@@ -15,6 +15,7 @@
 
 #include <openssl/camellia.h>
 #include <openssl/modes.h>
+#include "crypto/cmll_platform.h"
 
 /*
  * The input and output encrypted as though 128bit ofb mode is being used.
@@ -26,5 +27,5 @@ void Camellia_ofb128_encrypt(const unsigned char *in, unsigned char *out,
     unsigned char *ivec, int *num)
 {
     CRYPTO_ofb128_encrypt(in, out, length, key, ivec, num,
-        (block128_f)Camellia_encrypt);
+        ossl_camellia_encrypt);
 }

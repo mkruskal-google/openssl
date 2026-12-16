@@ -29,11 +29,11 @@ static int cipher_hw_aesni_initkey(PROV_CIPHER_CTX *ctx,
         && !ctx->enc) {
         return ossl_cipher_set_aes_initkey(ctx, key, keylen,
             aesni_set_decrypt_key, aesni_decrypt, NULL,
-            (cbc128_f)aesni_cbc_encrypt, NULL);
+            aesni_cbc_encrypt, NULL);
     } else {
         return ossl_cipher_set_aes_initkey(ctx, key, keylen,
             aesni_set_encrypt_key, aesni_encrypt, NULL,
-            (cbc128_f)aesni_cbc_encrypt, (ctr128_f)aesni_ctr32_encrypt_blocks);
+            aesni_cbc_encrypt, aesni_ctr32_encrypt_blocks);
     }
 }
 

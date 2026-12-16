@@ -21,31 +21,51 @@
 #include <openssl/camellia.h>
 
 void cmll_t4_set_key(const unsigned char *key, int bits, CAMELLIA_KEY *ks);
+/* doc-exempt: assembly routine */
 void cmll_t4_encrypt(const unsigned char *in, unsigned char *out,
-    const CAMELLIA_KEY *key);
+    const void *key);
+/* doc-exempt: assembly routine */
 void cmll_t4_decrypt(const unsigned char *in, unsigned char *out,
-    const CAMELLIA_KEY *key);
+    const void *key);
 
+/* doc-exempt: assembly routine */
 void cmll128_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const CAMELLIA_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void cmll128_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const CAMELLIA_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void cmll256_t4_cbc_encrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const CAMELLIA_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void cmll256_t4_cbc_decrypt(const unsigned char *in, unsigned char *out,
-    size_t len, const CAMELLIA_KEY *key,
+    size_t len, const void *key,
     unsigned char *ivec, int /*unused*/);
+/* doc-exempt: assembly routine */
 void cmll128_t4_ctr32_encrypt(const unsigned char *in, unsigned char *out,
-    size_t blocks, const CAMELLIA_KEY *key,
-    unsigned char *ivec);
+    size_t blocks, const void *key,
+    const unsigned char *ivec);
+/* doc-exempt: assembly routine */
 void cmll256_t4_ctr32_encrypt(const unsigned char *in, unsigned char *out,
-    size_t blocks, const CAMELLIA_KEY *key,
-    unsigned char *ivec);
+    size_t blocks, const void *key,
+    const unsigned char *ivec);
 #endif /* OPENSSL_NO_CAMELLIA */
 
 #endif /* CMLL_ASM && sparc */
+
+#ifndef OPENSSL_NO_CAMELLIA
+/* doc-exempt: block128_f wrapper for Camellia_encrypt() */
+void ossl_camellia_encrypt(const unsigned char *in, unsigned char *out,
+    const void *key);
+/* doc-exempt: block128_f wrapper for Camellia_decrypt() */
+void ossl_camellia_decrypt(const unsigned char *in, unsigned char *out,
+    const void *key);
+/* doc-exempt: cbc128_f wrapper for Camellia_cbc_encrypt() */
+void ossl_camellia_cbc_encrypt(const unsigned char *in, unsigned char *out,
+    size_t len, const void *key, unsigned char *ivec, int enc);
+#endif
 
 #endif /* OSSL_CRYPTO_CIPHERMODE_PLATFORM_H */

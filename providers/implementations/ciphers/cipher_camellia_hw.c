@@ -31,11 +31,11 @@ static int cipher_hw_camellia_initkey(PROV_CIPHER_CTX *dat,
         return 0;
     }
     if (dat->enc || (mode != EVP_CIPH_ECB_MODE && mode != EVP_CIPH_CBC_MODE)) {
-        dat->block = (block128_f)Camellia_encrypt;
-        dat->stream.cbc = mode == EVP_CIPH_CBC_MODE ? (cbc128_f)Camellia_cbc_encrypt : NULL;
+        dat->block = ossl_camellia_encrypt;
+        dat->stream.cbc = mode == EVP_CIPH_CBC_MODE ? ossl_camellia_cbc_encrypt : NULL;
     } else {
-        dat->block = (block128_f)Camellia_decrypt;
-        dat->stream.cbc = mode == EVP_CIPH_CBC_MODE ? (cbc128_f)Camellia_cbc_encrypt : NULL;
+        dat->block = ossl_camellia_decrypt;
+        dat->stream.cbc = mode == EVP_CIPH_CBC_MODE ? ossl_camellia_cbc_encrypt : NULL;
     }
     return 1;
 }

@@ -31,19 +31,19 @@ static int cipher_hw_rv64i_zvksed_sm4_initkey(PROV_CIPHER_CTX *ctx,
             || (ctx->mode != EVP_CIPH_ECB_MODE
                 && ctx->mode != EVP_CIPH_CBC_MODE)) {
         rv64i_zvksed_sm4_set_encrypt_key(key, ks);
-        ctx->block = (block128_f) rv64i_zvksed_sm4_encrypt;
+        ctx->block = rv64i_zvksed_sm4_encrypt;
         ctx->stream.cbc = NULL;
     } else {
         rv64i_zvksed_sm4_set_decrypt_key(key, ks);
-        ctx->block = (block128_f) rv64i_zvksed_sm4_decrypt;
+        ctx->block = rv64i_zvksed_sm4_decrypt;
         ctx->stream.cbc = NULL;
     }
 
     if (ctx->mode == EVP_CIPH_CBC_MODE) {
         if (ctx->enc) {
-            ctx->stream.cbc = (cbc128_f) rv64i_zvksed_sm4_cbc_encrypt;
+            ctx->stream.cbc = rv64i_zvksed_sm4_cbc_encrypt;
         } else {
-            ctx->stream.cbc = (cbc128_f) rv64i_zvksed_sm4_cbc_decrypt;
+            ctx->stream.cbc = rv64i_zvksed_sm4_cbc_decrypt;
         }
     }
 

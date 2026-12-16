@@ -42,13 +42,13 @@ static int cipher_hw_aes_t4_initkey(PROV_CIPHER_CTX *ctx,
         && !ctx->enc) {
         switch (keylen) {
         case 16:
-            fn_cbc = (cbc128_f)aes128_t4_cbc_decrypt;
+            fn_cbc = aes128_t4_cbc_decrypt;
             break;
         case 24:
-            fn_cbc = (cbc128_f)aes192_t4_cbc_decrypt;
+            fn_cbc = aes192_t4_cbc_decrypt;
             break;
         case 32:
-            fn_cbc = (cbc128_f)aes256_t4_cbc_decrypt;
+            fn_cbc = aes256_t4_cbc_decrypt;
             break;
         default:
             ERR_raise(ERR_LIB_PROV, PROV_R_KEY_SETUP_FAILED);
@@ -60,16 +60,16 @@ static int cipher_hw_aes_t4_initkey(PROV_CIPHER_CTX *ctx,
         ctr128_f fn_ctr = NULL;
         switch (keylen) {
         case 16:
-            fn_cbc = (cbc128_f)aes128_t4_cbc_encrypt;
-            fn_ctr = (ctr128_f)aes128_t4_ctr32_encrypt;
+            fn_cbc = aes128_t4_cbc_encrypt;
+            fn_ctr = aes128_t4_ctr32_encrypt;
             break;
         case 24:
-            fn_cbc = (cbc128_f)aes192_t4_cbc_encrypt;
-            fn_ctr = (ctr128_f)aes192_t4_ctr32_encrypt;
+            fn_cbc = aes192_t4_cbc_encrypt;
+            fn_ctr = aes192_t4_ctr32_encrypt;
             break;
         case 32:
-            fn_cbc = (cbc128_f)aes256_t4_cbc_encrypt;
-            fn_ctr = (ctr128_f)aes256_t4_ctr32_encrypt;
+            fn_cbc = aes256_t4_cbc_encrypt;
+            fn_ctr = aes256_t4_ctr32_encrypt;
             break;
         default:
             ERR_raise(ERR_LIB_PROV, PROV_R_KEY_SETUP_FAILED);
@@ -156,15 +156,15 @@ static int t4_aes_gcm_initkey(PROV_GCM_CTX *ctx, const unsigned char *key,
     case 16:
         return ossl_aes_gcm_hw_initkey(ctx, key, keylen,
             t4_set_encrypt_key, aes_t4_encrypt,
-            (ctr128_f)aes128_t4_ctr32_encrypt);
+            aes128_t4_ctr32_encrypt);
     case 24:
         return ossl_aes_gcm_hw_initkey(ctx, key, keylen,
             t4_set_encrypt_key, aes_t4_encrypt,
-            (ctr128_f)aes192_t4_ctr32_encrypt);
+            aes192_t4_ctr32_encrypt);
     case 32:
         return ossl_aes_gcm_hw_initkey(ctx, key, keylen,
             t4_set_encrypt_key, aes_t4_encrypt,
-            (ctr128_f)aes256_t4_ctr32_encrypt);
+            aes256_t4_ctr32_encrypt);
     default:
         return 0;
     }
