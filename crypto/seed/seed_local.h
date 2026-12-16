@@ -108,4 +108,9 @@ typedef unsigned int seed_word;
     (X1) ^= (T0);                             \
     (X2) ^= (T1)
 
+void ossl_seed_encrypt(const unsigned char *in, unsigned char *out,
+    const void *ks);
+void ossl_seed_decrypt(const unsigned char *in, unsigned char *out,
+    const void *ks);
+
 #endif /* OSSL_CRYPTO_SEED_LOCAL_H */

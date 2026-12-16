@@ -705,12 +705,12 @@ static int s390x_aes_ccm_auth_encdec(PROV_CCM_CTX *ctx,
 
         CRYPTO_ctr128_encrypt_ctr32(in, out, len + rem, &sctx->ccm.ks.ks,
             sctx->ccm.s390x.nonce.b, sctx->ccm.s390x.buf.b,
-            &num, (ctr128_f)AES_ctr32_encrypt);
+            &num, AES_ctr32_encrypt);
     } else {
         /* decrypt-then-mac */
         CRYPTO_ctr128_encrypt_ctr32(in, out, len + rem, &sctx->ccm.ks.ks,
             sctx->ccm.s390x.nonce.b, sctx->ccm.s390x.buf.b,
-            &num, (ctr128_f)AES_ctr32_encrypt);
+            &num, AES_ctr32_encrypt);
 
         if (len)
             s390x_kmac(out, len, sctx->ccm.s390x.fc, &sctx->ccm.s390x.kmac);

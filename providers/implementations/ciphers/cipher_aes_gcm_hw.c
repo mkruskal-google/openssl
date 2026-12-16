@@ -30,7 +30,7 @@ int ossl_aes_gcm_hw_initkey(PROV_GCM_CTX *ctx, const unsigned char *key,
         return 0;
     }
 
-    CRYPTO_gcm128_init(&ctx->gcm, ks, (block128_f)fn_block);
+    CRYPTO_gcm128_init(&ctx->gcm, ks, fn_block);
     ctx->ctr = fn_ctr;
     ctx->key_set = 1;
 
@@ -55,7 +55,7 @@ static int aes_gcm_initkey(PROV_GCM_CTX *ctx, const unsigned char *key,
 #ifdef BSAES_CAPABLE
         if (BSAES_CAPABLE) {
         return ossl_aes_gcm_hw_initkey(ctx, key, keylen, AES_set_encrypt_key,
-            AES_encrypt, (ctr128_f)ossl_bsaes_ctr32_encrypt_blocks);
+            ossl_aes_encrypt, ossl_bsaes_ctr32_encrypt_blocks);
     } else
 #endif /* BSAES_CAPABLE */
 
@@ -69,10 +69,10 @@ static int aes_gcm_initkey(PROV_GCM_CTX *ctx, const unsigned char *key,
     {
 #ifdef AES_CTR_ASM
         return ossl_aes_gcm_hw_initkey(ctx, key, keylen, AES_set_encrypt_key,
-            AES_encrypt, (ctr128_f)AES_ctr32_encrypt);
+            ossl_aes_encrypt, AES_ctr32_encrypt);
 #else
         return ossl_aes_gcm_hw_initkey(ctx, key, keylen, AES_set_encrypt_key,
-            AES_encrypt, NULL);
+            ossl_aes_encrypt, NULL);
 #endif /* AES_CTR_ASM */
     }
 }

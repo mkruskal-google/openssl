@@ -135,10 +135,10 @@ static int aes_wrap_init(void *vctx, const unsigned char *key,
             use_forward_transform = !ctx->enc;
         if (use_forward_transform) {
             AES_set_encrypt_key(key, (int)(keylen * 8), &wctx->ks.ks);
-            ctx->block = (block128_f)AES_encrypt;
+            ctx->block = ossl_aes_encrypt;
         } else {
             AES_set_decrypt_key(key, (int)(keylen * 8), &wctx->ks.ks);
-            ctx->block = (block128_f)AES_decrypt;
+            ctx->block = ossl_aes_decrypt;
         }
         ctx->key_set = 1;
     }

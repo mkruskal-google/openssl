@@ -26,22 +26,22 @@ static int cipher_hw_camellia_t4_initkey(PROV_CIPHER_CTX *dat,
     cmll_t4_set_key(key, bits, ks);
 
     if (dat->enc || (mode != EVP_CIPH_ECB_MODE && mode != EVP_CIPH_CBC_MODE)) {
-        dat->block = (block128_f) cmll_t4_encrypt;
+        dat->block = cmll_t4_encrypt;
         switch (bits) {
         case 128:
             if (mode == EVP_CIPH_CBC_MODE)
-                dat->stream.cbc = (cbc128_f) cmll128_t4_cbc_encrypt;
+                dat->stream.cbc = cmll128_t4_cbc_encrypt;
             else if (mode == EVP_CIPH_CTR_MODE)
-                dat->stream.ctr = (ctr128_f) cmll128_t4_ctr32_encrypt;
+                dat->stream.ctr = cmll128_t4_ctr32_encrypt;
             else
                 dat->stream.cbc = NULL;
             break;
         case 192:
         case 256:
             if (mode == EVP_CIPH_CBC_MODE)
-                dat->stream.cbc = (cbc128_f) cmll256_t4_cbc_encrypt;
+                dat->stream.cbc = cmll256_t4_cbc_encrypt;
             else if (mode == EVP_CIPH_CTR_MODE)
-                dat->stream.ctr = (ctr128_f) cmll256_t4_ctr32_encrypt;
+                dat->stream.ctr = cmll256_t4_ctr32_encrypt;
             else
                 dat->stream.cbc = NULL;
             break;
@@ -50,16 +50,16 @@ static int cipher_hw_camellia_t4_initkey(PROV_CIPHER_CTX *dat,
             break;
         }
     } else {
-        dat->block = (block128_f) cmll_t4_decrypt;
+        dat->block = cmll_t4_decrypt;
         switch (bits) {
         case 128:
             dat->stream.cbc = mode == EVP_CIPH_CBC_MODE ?
-                (cbc128_f) cmll128_t4_cbc_decrypt : NULL;
+                cmll128_t4_cbc_decrypt : NULL;
             break;
         case 192:
         case 256:
             dat->stream.cbc = mode == EVP_CIPH_CBC_MODE ?
-                (cbc128_f) cmll256_t4_cbc_decrypt : NULL;
+                cmll256_t4_cbc_decrypt : NULL;
             break;
         default:
             ret = -1;

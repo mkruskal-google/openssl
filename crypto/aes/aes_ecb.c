@@ -16,7 +16,8 @@
 #include "internal/deprecated.h"
 
 #include <openssl/aes.h>
-#include "aes_local.h"
+#include "crypto/modes.h"
+#include "crypto/aes_platform.h"
 
 void AES_ecb_encrypt(const unsigned char *in, unsigned char *out,
     const AES_KEY *key, const int enc)
@@ -29,4 +30,22 @@ void AES_ecb_encrypt(const unsigned char *in, unsigned char *out,
         AES_encrypt(in, out, key);
     else
         AES_decrypt(in, out, key);
+}
+
+void ossl_aes_encrypt(const unsigned char *in, unsigned char *out,
+    const void *key)
+{
+    AES_encrypt(in, out, key);
+}
+
+void ossl_aes_decrypt(const unsigned char *in, unsigned char *out,
+    const void *key)
+{
+    AES_decrypt(in, out, key);
+}
+
+void ossl_aes_cbc_encrypt(const unsigned char *in, unsigned char *out,
+    size_t len, const void *key, unsigned char *ivec, int enc)
+{
+    AES_cbc_encrypt(in, out, len, key, ivec, enc);
 }

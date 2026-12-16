@@ -22,7 +22,7 @@
     fn_set_enc_key(key, (int)(keylen * 8), &ctx->ksenc.ks);                     \
     fn_set_dec_key(key, (int)(keylen * 8), &ctx->ksdec.ks);                     \
     if (!CRYPTO_ocb128_init(&ctx->ocb, &ctx->ksenc.ks, &ctx->ksdec.ks,          \
-            (block128_f)fn_block_enc, (block128_f)fn_block_dec,                 \
+            fn_block_enc, fn_block_dec,                                         \
             ctx->base.enc ? (ocb128_f)fn_stream_enc : (ocb128_f)fn_stream_dec)) \
         return 0;                                                               \
     ctx->key_set = 1
@@ -52,7 +52,7 @@ static int cipher_hw_aes_ocb_generic_initkey(PROV_CIPHER_CTX *vctx,
 #endif
     {
         OCB_SET_KEY_FN(AES_set_encrypt_key, AES_set_decrypt_key,
-            AES_encrypt, AES_decrypt, NULL, NULL);
+            ossl_aes_encrypt, ossl_aes_decrypt, NULL, NULL);
     }
     return 1;
 }

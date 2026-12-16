@@ -15,6 +15,7 @@
 
 #include <openssl/camellia.h>
 #include <openssl/modes.h>
+#include "crypto/cmll_platform.h"
 
 void Camellia_cbc_encrypt(const unsigned char *in, unsigned char *out,
     size_t len, const CAMELLIA_KEY *key,
@@ -23,8 +24,8 @@ void Camellia_cbc_encrypt(const unsigned char *in, unsigned char *out,
 
     if (enc)
         CRYPTO_cbc128_encrypt(in, out, len, key, ivec,
-            (block128_f)Camellia_encrypt);
+            ossl_camellia_encrypt);
     else
         CRYPTO_cbc128_decrypt(in, out, len, key, ivec,
-            (block128_f)Camellia_decrypt);
+            ossl_camellia_decrypt);
 }

@@ -31,7 +31,7 @@ int ossl_cipher_set_aes_initkey(PROV_CIPHER_CTX *ctx,
     }
     ctx->ks = ks;
 
-    ctx->block = (block128_f)fn_block;
+    ctx->block = fn_block;
 
     switch (ctx->mode) {
     case EVP_CIPH_ECB_MODE:
@@ -60,13 +60,13 @@ static int hwaes_initkey(PROV_CIPHER_CTX *ctx,
         cbc128_f fn_cbc = NULL;
         ctr128_f fn_ctr = NULL;
 #ifdef HWAES_ecb_encrypt
-        fn_ecb = (ecb128_f)HWAES_ecb_encrypt;
+        fn_ecb = HWAES_ecb_encrypt;
 #endif
 #ifdef HWAES_cbc_encrypt
-        fn_cbc = (cbc128_f)HWAES_cbc_encrypt;
+        fn_cbc = HWAES_cbc_encrypt;
 #endif
 #ifdef HWAES_ctr32_encrypt_blocks
-        fn_ctr = (ctr128_f)HWAES_ctr32_encrypt_blocks;
+        fn_ctr = HWAES_ctr32_encrypt_blocks;
 #endif
         if ((ctx->mode == EVP_CIPH_ECB_MODE || ctx->mode == EVP_CIPH_CBC_MODE)
             && !ctx->enc)
@@ -87,12 +87,12 @@ static int bsaes_initkey(PROV_CIPHER_CTX *ctx,
     if (BSAES_CAPABLE) {
         if (ctx->mode == EVP_CIPH_CBC_MODE && !ctx->enc)
             return ossl_cipher_set_aes_initkey(ctx, key, keylen,
-                AES_set_decrypt_key, AES_decrypt, NULL,
-                (cbc128_f)ossl_bsaes_cbc_encrypt, NULL);
+                AES_set_decrypt_key, ossl_aes_decrypt, NULL,
+                ossl_bsaes_cbc_encrypt, NULL);
         else if (ctx->mode == EVP_CIPH_CTR_MODE)
             return ossl_cipher_set_aes_initkey(ctx, key, keylen,
-                AES_set_encrypt_key, AES_encrypt, NULL, NULL,
-                (ctr128_f)ossl_bsaes_ctr32_encrypt_blocks);
+                AES_set_encrypt_key, ossl_aes_encrypt, NULL, NULL,
+                ossl_bsaes_ctr32_encrypt_blocks);
     }
     return -1;
 }
@@ -107,11 +107,11 @@ static int vpaes_initkey(PROV_CIPHER_CTX *ctx,
             && !ctx->enc) {
             return ossl_cipher_set_aes_initkey(ctx, key, keylen,
                 vpaes_set_decrypt_key, vpaes_decrypt, NULL,
-                (cbc128_f)vpaes_cbc_encrypt, NULL);
+                vpaes_cbc_encrypt, NULL);
         } else {
             return ossl_cipher_set_aes_initkey(ctx, key, keylen,
                 vpaes_set_encrypt_key, vpaes_encrypt, NULL,
-                (cbc128_f)vpaes_cbc_encrypt, NULL);
+                vpaes_cbc_encrypt, NULL);
         }
     }
     return -1;
@@ -144,15 +144,15 @@ int ossl_cipher_hw_aes_initkey(PROV_CIPHER_CTX *ctx,
     if ((ctx->mode == EVP_CIPH_ECB_MODE || ctx->mode == EVP_CIPH_CBC_MODE)
         && !ctx->enc) {
         ret = ossl_cipher_set_aes_initkey(ctx, key, keylen,
-            AES_set_decrypt_key, AES_decrypt, NULL, (cbc128_f)AES_cbc_encrypt,
+            AES_set_decrypt_key, ossl_aes_decrypt, NULL, ossl_aes_cbc_encrypt,
             NULL);
     } else {
         ctr128_f fn_ctr = NULL;
 #ifdef AES_CTR_ASM
-        fn_ctr = (ctr128_f)AES_ctr32_encrypt;
+        fn_ctr = AES_ctr32_encrypt;
 #endif
         ret = ossl_cipher_set_aes_initkey(ctx, key, keylen,
-            AES_set_encrypt_key, AES_encrypt, NULL, (cbc128_f)AES_cbc_encrypt,
+            AES_set_encrypt_key, ossl_aes_encrypt, NULL, ossl_aes_cbc_encrypt,
             fn_ctr);
     }
 

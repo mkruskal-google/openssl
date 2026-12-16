@@ -15,6 +15,7 @@
 
 #include <openssl/seed.h>
 #include <openssl/modes.h>
+#include "seed_local.h"
 
 void SEED_cbc_encrypt(const unsigned char *in, unsigned char *out,
     size_t len, const SEED_KEY_SCHEDULE *ks,
@@ -22,8 +23,8 @@ void SEED_cbc_encrypt(const unsigned char *in, unsigned char *out,
 {
     if (enc)
         CRYPTO_cbc128_encrypt(in, out, len, ks, ivec,
-            (block128_f)SEED_encrypt);
+            ossl_seed_encrypt);
     else
         CRYPTO_cbc128_decrypt(in, out, len, ks, ivec,
-            (block128_f)SEED_decrypt);
+            ossl_seed_decrypt);
 }

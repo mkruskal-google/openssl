@@ -14,6 +14,7 @@
 #include "internal/deprecated.h"
 
 #include <openssl/camellia.h>
+#include "crypto/cmll_platform.h"
 #include "cmll_local.h"
 
 void Camellia_ecb_encrypt(const unsigned char *in, unsigned char *out,
@@ -23,4 +24,22 @@ void Camellia_ecb_encrypt(const unsigned char *in, unsigned char *out,
         Camellia_encrypt(in, out, key);
     else
         Camellia_decrypt(in, out, key);
+}
+
+void ossl_camellia_encrypt(const unsigned char *in, unsigned char *out,
+    const void *key)
+{
+    Camellia_encrypt(in, out, key);
+}
+
+void ossl_camellia_decrypt(const unsigned char *in, unsigned char *out,
+    const void *key)
+{
+    Camellia_decrypt(in, out, key);
+}
+
+void ossl_camellia_cbc_encrypt(const unsigned char *in, unsigned char *out,
+    size_t len, const void *key, unsigned char *ivec, int enc)
+{
+    Camellia_cbc_encrypt(in, out, len, key, ivec, enc);
 }

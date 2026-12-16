@@ -22,21 +22,21 @@ static int cipher_hw_sm4_initkey(PROV_CIPHER_CTX *ctx,
 #ifdef HWSM4_CAPABLE
         if (HWSM4_CAPABLE) {
             HWSM4_set_encrypt_key(key, ks);
-            ctx->block = (block128_f)HWSM4_encrypt;
+            ctx->block = HWSM4_encrypt;
             ctx->stream.cbc = NULL;
 #ifdef HWSM4_cbc_encrypt
             if (ctx->mode == EVP_CIPH_CBC_MODE)
-                ctx->stream.cbc = (cbc128_f)HWSM4_cbc_encrypt;
+                ctx->stream.cbc = HWSM4_cbc_encrypt;
             else
 #endif
 #ifdef HWSM4_ecb_encrypt
                 if (ctx->mode == EVP_CIPH_ECB_MODE)
-                ctx->stream.ecb = (ecb128_f)HWSM4_ecb_encrypt;
+                ctx->stream.ecb = HWSM4_ecb_encrypt;
             else
 #endif
 #ifdef HWSM4_ctr32_encrypt_blocks
                 if (ctx->mode == EVP_CIPH_CTR_MODE)
-                ctx->stream.ctr = (ctr128_f)HWSM4_ctr32_encrypt_blocks;
+                ctx->stream.ctr = HWSM4_ctr32_encrypt_blocks;
             else
 #endif
                 (void)0; /* terminate potentially open 'else' */
@@ -45,74 +45,74 @@ static int cipher_hw_sm4_initkey(PROV_CIPHER_CTX *ctx,
 #ifdef VPSM4_EX_CAPABLE
             if (VPSM4_EX_CAPABLE) {
             vpsm4_ex_set_encrypt_key(key, ks);
-            ctx->block = (block128_f)vpsm4_ex_encrypt;
+            ctx->block = vpsm4_ex_encrypt;
             ctx->stream.cbc = NULL;
             if (ctx->mode == EVP_CIPH_CBC_MODE)
-                ctx->stream.cbc = (cbc128_f)vpsm4_ex_cbc_encrypt;
+                ctx->stream.cbc = vpsm4_ex_cbc_encrypt;
             else if (ctx->mode == EVP_CIPH_ECB_MODE)
-                ctx->stream.ecb = (ecb128_f)vpsm4_ex_ecb_encrypt;
+                ctx->stream.ecb = vpsm4_ex_ecb_encrypt;
             else if (ctx->mode == EVP_CIPH_CTR_MODE)
-                ctx->stream.ctr = (ctr128_f)vpsm4_ex_ctr32_encrypt_blocks;
+                ctx->stream.ctr = vpsm4_ex_ctr32_encrypt_blocks;
         } else
 #endif
 #ifdef VPSM4_CAPABLE
             if (VPSM4_CAPABLE) {
             vpsm4_set_encrypt_key(key, ks);
-            ctx->block = (block128_f)vpsm4_encrypt;
+            ctx->block = vpsm4_encrypt;
             ctx->stream.cbc = NULL;
             if (ctx->mode == EVP_CIPH_CBC_MODE)
-                ctx->stream.cbc = (cbc128_f)vpsm4_cbc_encrypt;
+                ctx->stream.cbc = vpsm4_cbc_encrypt;
             else if (ctx->mode == EVP_CIPH_ECB_MODE)
-                ctx->stream.ecb = (ecb128_f)vpsm4_ecb_encrypt;
+                ctx->stream.ecb = vpsm4_ecb_encrypt;
             else if (ctx->mode == EVP_CIPH_CTR_MODE)
-                ctx->stream.ctr = (ctr128_f)vpsm4_ctr32_encrypt_blocks;
+                ctx->stream.ctr = vpsm4_ctr32_encrypt_blocks;
         } else
 #endif
         {
             ossl_sm4_set_key(key, ks);
-            ctx->block = (block128_f)ossl_sm4_encrypt;
+            ctx->block = ossl_sm4_encrypt;
         }
     } else {
 #ifdef HWSM4_CAPABLE
         if (HWSM4_CAPABLE) {
             HWSM4_set_decrypt_key(key, ks);
-            ctx->block = (block128_f)HWSM4_decrypt;
+            ctx->block = HWSM4_decrypt;
             ctx->stream.cbc = NULL;
 #ifdef HWSM4_cbc_encrypt
             if (ctx->mode == EVP_CIPH_CBC_MODE)
-                ctx->stream.cbc = (cbc128_f)HWSM4_cbc_encrypt;
+                ctx->stream.cbc = HWSM4_cbc_encrypt;
 #endif
 #ifdef HWSM4_ecb_encrypt
             if (ctx->mode == EVP_CIPH_ECB_MODE)
-                ctx->stream.ecb = (ecb128_f)HWSM4_ecb_encrypt;
+                ctx->stream.ecb = HWSM4_ecb_encrypt;
 #endif
         } else
 #endif
 #ifdef VPSM4_EX_CAPABLE
             if (VPSM4_EX_CAPABLE) {
             vpsm4_ex_set_decrypt_key(key, ks);
-            ctx->block = (block128_f)vpsm4_ex_decrypt;
+            ctx->block = vpsm4_ex_decrypt;
             ctx->stream.cbc = NULL;
             if (ctx->mode == EVP_CIPH_CBC_MODE)
-                ctx->stream.cbc = (cbc128_f)vpsm4_ex_cbc_encrypt;
+                ctx->stream.cbc = vpsm4_ex_cbc_encrypt;
             else if (ctx->mode == EVP_CIPH_ECB_MODE)
-                ctx->stream.ecb = (ecb128_f)vpsm4_ex_ecb_encrypt;
+                ctx->stream.ecb = vpsm4_ex_ecb_encrypt;
         } else
 #endif
 #ifdef VPSM4_CAPABLE
             if (VPSM4_CAPABLE) {
             vpsm4_set_decrypt_key(key, ks);
-            ctx->block = (block128_f)vpsm4_decrypt;
+            ctx->block = vpsm4_decrypt;
             ctx->stream.cbc = NULL;
             if (ctx->mode == EVP_CIPH_CBC_MODE)
-                ctx->stream.cbc = (cbc128_f)vpsm4_cbc_encrypt;
+                ctx->stream.cbc = vpsm4_cbc_encrypt;
             else if (ctx->mode == EVP_CIPH_ECB_MODE)
-                ctx->stream.ecb = (ecb128_f)vpsm4_ecb_encrypt;
+                ctx->stream.ecb = vpsm4_ecb_encrypt;
         } else
 #endif
         {
             ossl_sm4_set_key(key, ks);
-            ctx->block = (block128_f)ossl_sm4_decrypt;
+            ctx->block = ossl_sm4_decrypt;
         }
     }
 

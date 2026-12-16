@@ -45,6 +45,6 @@ int ossl_aria_set_decrypt_key(const unsigned char *userKey, const int bits,
     ARIA_KEY *key);
 
 void ossl_aria_encrypt(const unsigned char *in, unsigned char *out,
-    const ARIA_KEY *key);
+    const void *key);
 
 #endif
